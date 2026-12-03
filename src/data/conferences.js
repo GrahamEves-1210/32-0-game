@@ -7,7 +7,7 @@ export const ERAS = [
   { id: 'era5', label: '2013–2016', short: '13–16', start: 2013, end: 2016, static: true },
   { id: 'era6', label: '2017–2020', short: '17–20', start: 2017, end: 2020, static: true },
   { id: 'era7', label: '2021–2023', short: '21–23', start: 2021, end: 2023, static: true },
-  { id: 'era8', label: '2024–2026', short: '24–26', start: 2024, end: 2026, static: false },
+  { id: 'era8', label: '2024–2027', short: '24–27', start: 2024, end: 2027, static: false },
 ]
 
 // A = major (blue) · B = mid-major (green) · C = low-major (gold)

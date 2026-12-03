@@ -9,7 +9,7 @@ const TROPHY_DARK  = '/c2ddcacb-46e1-4a31-a0db-2141434d8269 (1).png'
 
 const ERA_LABEL = {
   era0: '1990–1994', era1: '1995–1999', era2: '2000–2004', era3: '2005–2008',
-  era4: '2009–2012', era5: '2013–2016', era6: '2017–2020', era7: '2021–2023', era8: '2024–2026',
+  era4: '2009–2012', era5: '2013–2016', era6: '2017–2020', era7: '2021–2023', era8: '2024–2027',
 }
 
 const CONF_LABEL = id => id ? id.toUpperCase() : '—'
@@ -103,7 +103,7 @@ const CHALLENGE_BANK = [
   },
   {
     title: 'Modern Dynasty',
-    description: 'Win the championship with an entire lineup from 2017 or later (2017–2026).',
+    description: 'Win the championship with an entire lineup from 2017 or later (2017–2027).',
     checkFn: g => g.is_champion && (g.lineup ?? []).length > 0 && g.lineup.every(p => ['era6','era7','era8'].includes(p.era)),
   },
   {
@@ -123,7 +123,7 @@ const CHALLENGE_BANK = [
   },
   {
     title: 'New Wave',
-    description: 'Win the championship with an entire lineup from 2021 or later (2021–2026).',
+    description: 'Win the championship with an entire lineup from 2021 or later (2021–2027).',
     checkFn: g => g.is_champion && (g.lineup ?? []).length > 0 && g.lineup.every(p => p.era === 'era7' || p.era === 'era8'),
   },
   {
@@ -163,7 +163,7 @@ const CHALLENGE_BANK = [
   },
   {
     title: 'Cutting Edge',
-    description: 'Win the championship with an entire lineup from the 2024–2026 class only. Who needs history?',
+    description: 'Win the championship with an entire lineup from the 2024–2027 class only. Who needs history?',
     checkFn: g => g.is_champion && (g.lineup ?? []).length > 0 && g.lineup.every(p => p.era === 'era8'),
   },
   {
@@ -311,7 +311,7 @@ const SPECIAL_CHALLENGES = {
   },
   '2026-06-18': {
     title: 'Modern Dynasty',
-    description: 'Win the championship with an entire lineup from 2017 or later (2017–2026).',
+    description: 'Win the championship with an entire lineup from 2017 or later (2017–2027).',
     checkFn: g => g.is_champion && (g.lineup ?? []).length > 0 && g.lineup.every(p => ['era6','era7','era8'].includes(p.era)),
   },
   '2026-06-21': {
