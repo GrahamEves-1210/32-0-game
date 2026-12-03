@@ -16,12 +16,10 @@ function mergePos(positions) {
 
 export default function PlayerCard({ player, status, onClick, showStats = true }) {
   const schoolColor = getSchoolColor(player.school)
-  const borderColor = schoolColor || 'var(--border)'
 
   return (
     <div
       className={`player-row player-row--${status}`}
-      style={{ borderLeftColor: borderColor }}
       onClick={onClick}
       role="button"
       tabIndex={status === 'locked' ? -1 : 0}

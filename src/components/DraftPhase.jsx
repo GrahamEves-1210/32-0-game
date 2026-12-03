@@ -115,19 +115,12 @@ export default function DraftPhase({ onComplete, onFirstSpinDone, onShowHeader, 
   }
 
   useEffect(() => {
+    // Every spin screen starts at the top. The page itself stays scrollable (the footer is below);
+    // the spin button has touch-action: none, so holding it on a phone doesn't drag the page.
     if (subPhase !== 'pool') {
       window.scrollTo(0, 0)
       document.documentElement.scrollTop       = 0
       document.body.scrollTop                  = 0
-      document.documentElement.style.overflowY = 'hidden'
-      document.body.style.overflowY             = 'hidden'
-      const prevent = (e) => e.preventDefault()
-      document.addEventListener('touchmove', prevent, { passive: false })
-      return () => {
-        document.documentElement.style.overflowY = ''
-        document.body.style.overflowY             = ''
-        document.removeEventListener('touchmove', prevent)
-      }
     }
   }, [subPhase])
 

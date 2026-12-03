@@ -1,0 +1,52 @@
+/* Page footer. Sits under whatever screen is showing; the fixed ad strip is cleared by .app's own bottom padding. */
+.site-footer {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1100px;
+  margin-top: max(72px, 14vh);
+  padding: 18px 4px 8px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+/* The PLAYMKR wordmark is white, so it always sits on the navy. */
+.site-footer-maker {
+  flex-shrink: 0;
+  display: inline-flex;
+  padding: 9px 14px;
+  background: #0d1f4e;
+  border-radius: 10px;
+}
+
+.site-footer-maker img {
+  display: block;
+  width: 140px;
+  height: auto;
+}
+
+.site-footer-legal {
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+/* Start Over is pinned to the bottom-right corner: on screens where the footer reaches
+   that corner, the line stops short of it. */
+@media (min-width: 769px) and (max-width: 1560px) {
+  .site-footer {
+    padding-right: 210px;
+  }
+}
+
+@media (max-width: 768px) {
+  .site-footer {
+    margin-top: 56px;
+    padding: 16px 4px 4px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+}

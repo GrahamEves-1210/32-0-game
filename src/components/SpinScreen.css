@@ -257,6 +257,7 @@
   -webkit-user-select: none;
   user-select: none;
   -webkit-touch-callout: none;
+  touch-action: none;
   background: linear-gradient(
     180deg,
     color-mix(in srgb, var(--surface) 60%, #fff) 0%,

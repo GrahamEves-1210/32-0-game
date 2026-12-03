@@ -12,7 +12,9 @@ import { isTopTen, submitScore } from './lib/leaderboard'
 import { getChallenge } from './lib/challenges'
 import { getProfile, saveGameResult, signOut } from './lib/auth'
 import VenatusBanner from './components/VenatusBanner'
+import SiteFooter from './components/SiteFooter'
 import supabase from './lib/supabase'
+import { IconMenu, IconUser, IconSun, IconMoon, IconInfo, IconCup, IconArrowOut } from './components/Icons'
 import './App.css'
 
 //* Phases: 'draft' → 'result' → 'tournament'
@@ -329,6 +331,14 @@ export default function App() {
             Your username and game history are stored to power your profile and the leaderboard. No personal data is collected or sold.
             {' '}<a href="/privacy.html" target="_blank" rel="noopener" className="about-privacy-link">Privacy Policy</a>
           </p>
+          <div className="about-maker">
+            <span className="about-maker-tile">
+              <img src="/playmkr.png" alt="PLAYMKR" width="180" height="40" loading="lazy" draggable={false} />
+            </span>
+            <p className="about-maker-legal">
+              © {new Date().getFullYear()} Playmaker Games LLC. An independent fan project. Not affiliated with or endorsed by the NCAA, any college conference or any university.
+            </p>
+          </div>
         </div>
       </main>
     </div>
@@ -339,6 +349,7 @@ export default function App() {
       <main className="app-main">
         <Leaderboard onClose={() => { setShowLeaderboard(false); vmRefresh() }} />
       </main>
+      <SiteFooter />
     </div>
   )
 
@@ -425,6 +436,8 @@ export default function App() {
         )}
       </main>
 
+      {phase !== 'tournament' && <SiteFooter />}
+
       {!showHeader && phase !== 'result' && !champReached && (
         <div className="mobile-logo" aria-hidden="true">
           <span className="mobile-logo-number">32<span className="logo-dash">-</span>0</span>
@@ -437,7 +450,7 @@ export default function App() {
           onClick={() => setShowMenu(m => !m)}
           aria-label="Menu"
         >
-          ☰
+          <IconMenu />
         </button>
         {showMenu && (
           <>
@@ -445,31 +458,41 @@ export default function App() {
             <div className="app-menu-dropdown">
               {user && userProfile ? (
                 <button className="menu-item menu-item--user" onClick={() => { setShowProfile(true); setShowMenu(false); vmRefresh() }}>
-                  <img src={darkMode ? '/c2ddcacb-46e1-4a31-a0db-2141434d8269 (1).png' : '/67401335254.png'} alt="" className="menu-user-icon" style={{ width: '25px', height: '25px', objectFit: 'contain', filter: darkMode ? 'brightness(0.7)' : 'none' }} />
+                  <IconUser />
                   <span className="menu-username">{userProfile.username}</span>
                 </button>
               ) : (
                 <button className="menu-item menu-item--signin" onClick={() => { setShowAuth(true); setShowMenu(false) }}>
-                  🔑 Sign In / Create Account
+                  <IconUser />
+                  <span>Sign In / Create Account</span>
                 </button>
               )}
               <button
                 className="menu-item"
                 onClick={() => setDarkMode(d => !d)}
               >
-                <span className={`menu-toggle-pill ${darkMode ? 'menu-toggle-pill--dark' : ''}`}>
-                  <span className="toggle-icon toggle-icon--moon">🌙</span>
-                  <span className="toggle-knob" />
-                  <span className="toggle-icon toggle-icon--sun">☀️</span>
-                </span>
-                {darkMode ? 'Light Mode' : 'Dark Mode'}
+                {darkMode ? <IconSun /> : <IconMoon />}
+                <span>{darkMode ? 'Light Mode' : 'Dark Mode'}</span>
               </button>
               <button
                 className="menu-item"
                 onClick={() => { setShowAbout(true); setShowMenu(false); vmRefresh() }}
               >
-                ℹ️ About
+                <IconInfo />
+                <span>About</span>
               </button>
+              <a
+                href="https://www.buymeacoffee.com/32and0"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setShowMenu(false)}
+                className="menu-item menu-item--tip"
+              >
+                <IconCup />
+                <span>Tip Jar</span>
+                <IconArrowOut className="menu-item-ext" />
+              </a>
+              <div className="menu-sep" />
               <a
                 href="https://www.build-a-player.com"
                 target="_blank"
@@ -477,25 +500,16 @@ export default function App() {
                 onClick={() => setShowMenu(false)}
                 className="menu-item menu-item--bap"
               >
-                <img src="/logo.png" alt="Build-A-Player" style={{ width: 20, height: 20, objectFit: 'contain', borderRadius: 4 }} />
-                <span style={{ display: 'flex', flexDirection: 'column', lineHeight: 1.2 }}>
-                  <span style={{ fontSize: '10px', opacity: 0.75 }}>Try out my other game</span>
-                  <span>Build-A-Player</span>
+                <img src="/bap-mark.png" alt="" className="menu-bap-mark" />
+                <span className="menu-bap-text">
+                  <span className="menu-bap-sub">Try out my other game</span>
+                  <span className="menu-bap-name">Build-A-Player</span>
                 </span>
+                <IconArrowOut className="menu-item-ext" />
               </a>
-              <a
-                href="https://www.buymeacoffee.com/32and0"
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => setShowMenu(false)}
-                style={{ display: 'block', borderTop: '1px solid var(--border)', background: 'linear-gradient(to right, #FFDD00 50%, #f0bc20 100%)' }}
-              >
-                <img
-                  src="https://img.buymeacoffee.com/button-api/?text=Tip Jar&emoji=☕&slug=32and0&button_colour=FFDD00&font_colour=000000&font_family=Lato&outline_colour=000000&coffee_colour=ffffff&coffee_count=4"
-                  alt="Tip Jar"
-                  style={{ display: 'block', width: '100%', height: 'auto', borderRadius: '0 0 4px 4px' }}
-                />
-              </a>
+              <div className="menu-maker">
+                <img src="/playmkr.png" alt="PLAYMKR" width="126" height="28" loading="lazy" draggable={false} />
+              </div>
             </div>
           </>
         )}

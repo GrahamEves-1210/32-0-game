@@ -1,11 +1,9 @@
 .player-row {
   background: var(--surface);
   border: 1.5px solid var(--border);
-  border-left: 4px solid var(--border);
   border-radius: var(--radius-sm);
   padding: 4px 16px;
   border-width: 2px;
-  border-left-width: 5px;
   cursor: pointer;
   transition: border-color 0.12s, background 0.12s, box-shadow 0.12s;
   outline: none;
