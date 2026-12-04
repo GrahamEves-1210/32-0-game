@@ -332,9 +332,9 @@ export default function App() {
             {' '}<a href="/privacy.html" target="_blank" rel="noopener" className="about-privacy-link">Privacy Policy</a>
           </p>
           <div className="about-maker">
-            <span className="about-maker-tile">
-              <img src="/playmkr.png" alt="PLAYMKR" width="180" height="40" loading="lazy" draggable={false} />
-            </span>
+            <a className="about-maker-tile" href="https://playmkr.net" target="_blank" rel="noopener">
+              <img src="/playmkr.png" alt="Playmkr" width="180" height="40" loading="lazy" draggable={false} />
+            </a>
             <p className="about-maker-legal">
               © {new Date().getFullYear()} Playmaker Games LLC. An independent fan project. Not affiliated with or endorsed by the NCAA, any college conference or any university.
             </p>
@@ -507,9 +507,9 @@ export default function App() {
                 </span>
                 <IconArrowOut className="menu-item-ext" />
               </a>
-              <div className="menu-maker">
-                <img src="/playmkr.png" alt="PLAYMKR" width="126" height="28" loading="lazy" draggable={false} />
-              </div>
+              <a className="menu-maker" href="https://playmkr.net" target="_blank" rel="noopener" onClick={() => setShowMenu(false)}>
+                <img src="/playmkr.png" alt="Playmkr" width="126" height="28" loading="lazy" draggable={false} />
+              </a>
             </div>
           </>
         )}
